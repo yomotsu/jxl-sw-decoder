@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Worker で JPEG XL を表示する</title>
+<link rel="icon" href="data:,">
+<!-- libjxl の wasm_demo（https://github.com/libjxl/libjxl/tree/v0.13.0/tools/wasm_demo）をカスタマイズした Service Worker -->
+<script src="./service_worker.js"></script>
+<style>
+	html, body {
+		background: #1b1d21;
+		color: #fff;
+	}
+
+	figure {
+		margin: 32px 0;
+	}
+
+	figcaption {
+		margin-bottom: 8px;
+		font-family: system-ui, sans-serif;
+		font-size: 14px;
+		text-align: center;
+	}
+
+	img {
+		display: block;
+		max-width: min( 100%, 800px );
+		height: auto;
+		margin: 0 auto;
+	}
+
+	.checker {
+		max-width: min( 100%, 800px );
+		height: 256px;
+		margin: 0 auto;
+		background-image: url( ./checker.jxl );
+		background-size: 128px 128px;
+	}
+	.download {
+		max-width: min( 100%, 800px );
+		margin: 48px auto 32px;
+		font-family: system-ui, sans-serif;
+		font-size: 14px;
+		line-height: 1.8;
+	}
+
+	.download a {
+		color: #8AB4F8;
+	}
+</style>
+</head>
+<body>
+	<figure>
+		<figcaption>HDRのJXL画像</figcaption>
+		<img id="photo" src="./photo.jxl" alt="クリスタルのシャンデリアを見上げた写真。透明なガラスの飾りと緑のガラス玉が連なり、赤い模様の入った傘が付いている。Display P3の広色域・HDRのJPEG XL">
+	</figure>
+	<figure>
+		<figcaption>半透明付き・アニメーション付きJXL画像</figcaption>
+		<img id="animation" src="./animation.jxl" width="256" height="256" alt="白くて丸い鳥のキャラクターが、羽をはばたかせているアニメーション。背景が透明のアニメーションのJPEG XL">
+	</figure>
+	<figure>
+		<figcaption>CSSの背景画像に指定したJXL画像（HDRとSDRの輝度違いの市松模様）</figcaption>
+		<div class="checker" role="img" aria-label="明るさの違う2種類の白が交互に並んだ市松模様。一方はSDRの白、もう一方はそれより明るいHDRの白。ロスレスのJPEG XL"></div>
+	</figure>
+	<section class="download">
+		<p>このデモの Service Worker は、<a href="https://github.com/libjxl/libjxl/tree/v0.13.0/tools/wasm_demo">libjxl v0.13.0 の wasm_demo</a>をカスタマイズしてビルドしたものです。COOP・COEP のレスポンスヘッダーを設定しなくても動きます。ダウンロードして、自分のサイトで使えます。</p>
+		<p><a href="./jxl-sw-decoder.zip" download>jxl-sw-decoder.zip</a>（<code>service_worker.js</code>、<code>jxl_decoder.wasm</code>、設置方法とオリジナルとの違いを書いた README、ライセンスの表記）</p>
+	</section>
+</body>
+</html>

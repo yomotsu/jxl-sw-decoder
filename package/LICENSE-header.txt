@@ -1,0 +1,8 @@
+jxl-sw-decoder contains code from the following projects.
+Their license notices are reproduced below.
+
+  - libjxl (BSD 3-Clause License)      https://github.com/libjxl/libjxl
+  - Brotli (MIT License)                https://github.com/google/brotli
+  - Highway (BSD 3-Clause License)      https://github.com/google/highway
+  - skcms (BSD 3-Clause License)        https://skia.googlesource.com/skcms
+  - Emscripten runtime (MIT License)    https://github.com/emscripten-core/emscripten

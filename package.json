@@ -1,0 +1,19 @@
+{
+	"name": "jxl-sw-decoder",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Shows JPEG XL images in browsers without native support, with a Service Worker and a WebAssembly decoder (customized wasm_demo of libjxl).",
+	"license": "BSD-3-Clause",
+	"scripts": {
+		"setup": "bash scripts/setup.sh",
+		"build": "bash scripts/build.sh",
+		"package": "bash scripts/package.sh",
+		"demo:prepare": "bash scripts/demo.sh",
+		"demo:dev": "bash scripts/demo.sh && wrangler dev --config demo/wrangler.jsonc",
+		"demo:deploy": "bash scripts/demo.sh && wrangler deploy --config demo/wrangler.jsonc"
+	},
+	"devDependencies": {
+		"uglify-js": "3.19.3",
+		"wrangler": "4.170.0"
+	}
+}

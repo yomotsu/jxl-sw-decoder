@@ -1,0 +1,11 @@
+node_modules/
+.deps/
+build/
+dist/
+.wrangler/
+.DS_Store
+
+# Copied by scripts/demo.sh
+demo/public/service_worker.js
+demo/public/jxl_decoder.wasm
+demo/public/jxl-sw-decoder.zip
